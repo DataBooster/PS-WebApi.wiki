@@ -16,8 +16,6 @@ Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWeb
 (returns the result object as HTML)
 - `http://localhost:1608/ps.string/ps-scripts/test-args.ps1?p1=1&=arg...`  
 (returns the result object as plain text)
-- `http://localhost:1608/ps.str/ps-scripts/test-args.ps1?p1=1&=arg...`  
-(returns the result object by ToString() method)
 - `http://localhost:1608/ps.null/ps-scripts/test-args.ps1?p1=1&=arg...`  
 (discards the result and returns empty)
 
