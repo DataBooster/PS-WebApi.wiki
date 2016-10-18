@@ -1,9 +1,9 @@
 # PS-WebApi
 -- -- -- -- -- -- -- -- -- -- -- -- Let PowerShell Script serve as WebAPI.
 
-PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by PowerShell Scripts out of the box.
+PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by PowerShell Scripts or batch/executable files out of the box.
 
-Similar to [DbWebApi](https://github.com/DataBooster/DbWebApi), with the PS-WebApi any http client can invoke PowerShell scripts, batch files and executables as the following,
+Similar to [DbWebApi](https://github.com/DataBooster/DbWebApi), any managed http client can invoke PowerShell scripts, batch files and executables through the PS-WebApi as the following,
 
 **PowerShell**:
 - `http://localhost:1608/ps.json/ps-scripts/test-args.ps1?p1=1&=arg...`
