@@ -1,0 +1,24 @@
+# PS-WebApi
+-- -- -- -- -- -- -- -- -- -- -- -- Let PowerShell Script serve as WebAPI.
+
+PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by PowerShell Scripts out of the box.
+
+Similar to [DbWebApi](https://github.com/DataBooster/DbWebApi), with the PS-WebApi any http client can invoke PowerShell scripts, batch files and executables as the following,
+
+**PowerShell**:
+- `http://localhost:1608/ps.json/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.xml/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.csv/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.html/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.string/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.str/ps-scripts/test-args.ps1?p1=1&=arg...`
+- `http://localhost:1608/ps.null/ps-scripts/test-args.ps1?p1=1&=arg...`
+
+**Batch**:
+- `http://localhost:1608/cmd/bat-scripts/test-args.bat?a1=1&=arg...`
+
+**Executable**:
+- `http://localhost:1608/cmd/exe-programs/test-args.exe?a1=1&=arg...`
+
+Often times, in some intranet applications, some functional requirements can be quickly implemented by succinct PowerShell scripts or command line scripts. However, for some integratability reason, this practice was out of sight from most existing projects.
+The PS-WebApi is coming out for the seamless integration between script-based modules and other modules. So, Scripting Guys! Do not feel lonely anymore. Make good use of scripting, can reduce the complexity of the whole system development and reduce the developing effort significantly.
