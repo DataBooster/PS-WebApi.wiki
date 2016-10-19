@@ -54,4 +54,13 @@ An important thing needs to be done by yourself is authorization, please don't f
         }
     }
 ```
-The only one configuration item that must be changed is the **ScriptRoot** in the [Web.config](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Web.config). The **ScriptRoot** item is used to indicate a physical location for hosting all the PowerShell Scripts and batch/executable files, those files can be organized under any deep subdirectories. 
+The only one configuration item that must be changed is the **ScriptRoot** in the [Web.config](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Web.config). The **ScriptRoot** item is used to indicate a physical location for hosting all the PowerShell Scripts and batch/executable files, those files can be organized under any deep subdirectories. For example,
+``` XML
+<configuration>
+  <appSettings>
+    <add key="ScriptRoot" value="D:\scripts-root\" />
+  </appSettings>
+</configuration>
+```
+If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo.ps1", the HTTP client should call a URL like `http://localhost:1608/ps.json/Dept1/ps/test/demo.ps1?p1=1&=arg...`.
+
