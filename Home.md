@@ -3,6 +3,8 @@
 
 PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by PowerShell Scripts or batch/executable files out of the box.
 
+## Overview
+
 Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWebApi), any managed http client can invoke PowerShell scripts, batch files and executables through the PS-WebApi as the following,
 
 **PowerShell**:
@@ -30,3 +32,25 @@ Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWeb
 Often times, in some intranet applications, some functional requirements can be quickly implemented by succinct PowerShell scripts or command line scripts. However, for some integratability reason, this practice was out of sight from most existing projects.
 
 The PS-WebApi is coming out for the seamless integration between script-based modules and other modules. So, Scripting Guys! Do not feel lonely anymore. Make good use of scripting, can reduce the complexity of the whole system development and reduce the developing effort significantly.
+
+## Service Setup
+
+[PSWebApi.OwinSample](https://github.com/DataBooster/PS-WebApi/tree/master/sample/PSWebApi.OwinSample) is a Quick Start Example, it can be used as a scaffold for customizing your own PS-WebApi service.
+
+The main controller [PSWebApiController](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Controllers/PSWebApiController.cs) shows how to use the two main extension methods `this.InvokePowerShell(script.LocalFullPath(), allParameters)` and `this.InvokeCmd(script.LocalFullPath(), allArguments, ConfigHelper.CmdTimeoutSeconds)` brought from nugget package https://www.nuget.org/packages/DataBooster.PSWebApi. You can leave this controller as it is if no need to enhance at present.
+
+An important thing needs to be done by yourself is authorization, please don't forget to plug in your own enterprise's permission check implementation in [CustomAuthorizeAttribute.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/CustomAuthorizeAttribute.cs):
+``` CSharp
+    public partial class CustomAuthorizeAttribute : AuthorizeAttribute
+    {
+        ...
+
+        private bool CheckPrivilege(string script, string user)
+        {
+            // TO DO, please implement your own authorization logic here.
+
+            return true;	// If allow permission
+            return false;	// If deny permission
+        }
+    }
+```
