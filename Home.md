@@ -62,5 +62,5 @@ The only one configuration item that must be changed is the **ScriptRoot** in th
   </appSettings>
 </configuration>
 ```
-If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo.ps1", the HTTP client should call a URL like `http://localhost:1608/ps.json/Dept1/ps/test/demo.ps1?p1=1&=arg...`.
+If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo.ps1", the HTTP client should call a URL like `http://localhost:1608/ps.json`/__Dept1/ps/test/demo.ps1__?p1=1&=arg....
 
