@@ -62,5 +62,21 @@ The only one configuration item that must be changed is the **ScriptRoot** in th
   </appSettings>
 </configuration>
 ```
-If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo.ps1", the HTTP client should call a URL like `http://localhost:1608/ps.json`/__Dept1/ps/test/demo.ps1__?p1=1&=arg....
 
+## HTTP Client
+#### Request-URI
+
+If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo1.ps1", the HTTP client should call it by URL like `http://localhost:1608/ps.json`/__Dept1/ps/test/demo1.ps1__?p1=1&=arg....  
+If there is a batch file "D:\scripts-root\Dept1\bat\test\demo2.bat", the HTTP client should call it by URL like `http://localhost:1608/cmd`/__Dept1/bat/test/demo2.bat__?=1&=arg....  
+Calling executable file follows the same pattern as batch file.
+
+#### Response MediaType
+##### PowerShell
+PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media types.
+
+##### Batch/Executable
+
+#### Parameters and Arguments
+##### PowerShell
+
+##### Batch/Executable
