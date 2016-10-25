@@ -102,6 +102,9 @@ Accept: application/xhtml
     - Accept: application/null
 
 ##### Batch/Executable
+Since neither Batch-Program nor Console-Application would return an object, the response content-type is always text/plain.
+
+The response body presents the text in the standard output (stdout) stream if the program runs successfully with a ***0*** *ExitCode* and the standard error (stderr) stream is empty; Otherwise, the response body presents the text in stderr or exception messages with a HTTP 500 Internal Error header.
 
 #### Parameters and Arguments
 ##### PowerShell
