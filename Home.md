@@ -108,7 +108,7 @@ The response body presents the text in the standard output (stdout) stream if th
 #### Parameters and Arguments
 Parameters and arguments can be carried through either request message body or URI query-string, or both.  
 JSON is the only one recognizable media-type in the request body, please always include the "**Content-Type: application/json**" or "Content-Type: text/json" in your request header if the request contains a body.  
-If both request body and query-string are supplied, the body parts will be taken into the command line first, then append the query-string parts.
+If both request body and query-string are supplied, the body parts (parameters and arguments) will be taken into the command line first, then append the query-string parts (parameters and arguments).
 
 ##### PowerShell
 
