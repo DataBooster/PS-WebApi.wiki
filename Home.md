@@ -106,6 +106,10 @@ Since neither Batch-Program nor Console-Application would return an object, the 
 The response body presents the text in the standard output (stdout) stream if the program runs successfully with a ***0*** *ExitCode* and the standard error (stderr) stream is empty; Otherwise, the response body presents the text in stderr or exception messages with a HTTP 500 Internal Error header.
 
 #### Parameters and Arguments
+Parameters and arguments can be carried through either request message body or URI query-string, or both.  
+JSON is the only one recognizable media-type in the request body, please always include the "**Content-Type: application/json**" or "Content-Type: text/json" in your request header if the request contains a body.  
+If both request body and query-string are supplied, the body parts will be taken into the command line first, then append the query-string parts.
+
 ##### PowerShell
 
 ##### Batch/Executable
