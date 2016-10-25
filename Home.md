@@ -8,25 +8,25 @@ PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by
 Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWebApi), any managed http client can invoke PowerShell scripts, batch files and executables through the PS-WebApi as the following,
 
 **PowerShell**:
-- `http://`localhost:1608/**ps.json**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.json**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as JSON)*
-- `http://`localhost:1608/**ps.xml**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.xml**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as XML)*
-- `http://`localhost:1608/**ps.csv**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.csv**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as CSV)*
-- `http://`localhost:1608/**ps.html**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.html**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as HTML)*
-- `http://`localhost:1608/**ps.string**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.string**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as plain text)*
-- `http://`localhost:1608/**ps.null**/ps-scripts/test-args.ps1?p1=1&=arg...  
+- `http://`localhost:1608/**ps.null**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(discards the result and returns empty)*
 
 **Batch**:
-- `http://`localhost:1608/**cmd**/bat-scripts/test-args.bat?a1=1&=arg...  
+- `http://`localhost:1608/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
 *(captures the StdOut and returns the content as plain text)*
 
 **Executable**:
-- `http://`localhost:1608/**cmd**/exe-programs/test-args.exe?a1=1&=arg...  
+- `http://`localhost:1608/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
 *(captures the StdOut and returns the content as plain text)*
 
 Often times, in some intranet applications, some functional requirements can be quickly implemented by succinct PowerShell scripts or command line scripts. However, for some integratability reason, this practice was out of sight from most existing projects.
@@ -76,12 +76,12 @@ PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media ty
 
 1. The Request-URI way depends on how you register your URL Routing. As an example, the OwinSample [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs) leads to following patterns:
 
-    - `http://BaseUrl`/**ps.json**/script-path.ps1   ==> Media-type: **application/json**
-    - `http://BaseUrl`/**ps.xml**/script-path.ps1    ==> Media-type: **application/xml**
-    - `http://BaseUrl`/**ps.csv**/script-path.ps1    ==> Media-type: **text/csv**
-    - `http://BaseUrl`/**ps.html**/script-path.ps1   ==> Media-type: **text/html**
-    - `http://BaseUrl`/**ps.string**/script-path.ps1 ==> Media-type: **text/plain**
-    - `http://BaseUrl`/**ps.null**/script-path.ps1   ==> HTTP 204 - NoContent
+    - `http://BaseUrl`/**ps.json**/*script-path.ps1*   ==> Media-type: **application/json**
+    - `http://BaseUrl`/**ps.xml**/*script-path.ps1*    ==> Media-type: **application/xml**
+    - `http://BaseUrl`/**ps.csv**/*script-path.ps1*    ==> Media-type: **text/csv**
+    - `http://BaseUrl`/**ps.html**/*script-path.ps1*   ==> Media-type: **text/html**
+    - `http://BaseUrl`/**ps.string**/*script-path.ps1* ==> Media-type: **text/plain**
+    - `http://BaseUrl`/**ps.null**/*script-path.ps1*   ==> HTTP 204 - NoContent
 
 2. The ***Accept*** request-header can also be used to specify certain media types which are desired for the response. Use the URL `http://BaseUrl`/**ps**/script-path.ps1 with following request-header:
 
@@ -101,9 +101,11 @@ Accept: application/xhtml
     - Accept: application/null
 
 ##### Batch/Executable
-Since neither Batch-Program nor Console-Application would return an object, the response content-type is always text/plain.
+- `http://BaseUrl`/**cmd**/*batch-or-executable-path.bat*
 
-The response body presents the text in the standard output (stdout) stream if the program runs successfully with a ***0*** *ExitCode* and the standard error (stderr) stream is empty; Otherwise, the response body presents the text in stderr or exception messages with a HTTP 500 Internal Error header.
+    Since neither Batch-Program nor Console-Application would return an object, the response content-type is always text/plain.
+
+    The response body presents the text in the standard output (stdout) stream if the program runs successfully with a ***0*** *ExitCode* and the standard error (stderr) stream is **empty**; Otherwise, the response body presents the text in stderr or exception messages with a HTTP 500 Internal Error header.
 
 #### Parameters and Arguments
 Parameters and arguments can be carried through either request message body or URI query-string, or both.  
