@@ -83,8 +83,7 @@ PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media ty
     - `http://BaseUrl`/**ps.string**/script-path.ps1 ==> Media-type: **text/plain**
     - `http://BaseUrl`/**ps.null**/script-path.ps1   ==> HTTP 204 - NoContent
 
-2. The ***Accept*** request-header can also be used to specify certain media types which are desired for the response. Use the URL:  
-`http://BaseUrl`/**ps**/script-path.ps1 with following request-header:
+2. The ***Accept*** request-header can also be used to specify certain media types which are desired for the response. Use the URL `http://BaseUrl`/**ps**/script-path.ps1 with following request-header:
 
     - Accept: application/json  
 or  
