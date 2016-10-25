@@ -74,6 +74,33 @@ Calling executable file follows the same pattern as batch file.
 ##### PowerShell
 PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media types. The desired content-type (media type) of a response can be required by Request-URI or the *Accept* request-header field. Request-URI has a higher priority.
 
+1. The Request-URI way depends on how you register your URL Routing. As an example, the OwinSample [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs) leads to following patterns:
+
+    - `http://BaseUrl`/**ps.json**/script-path.ps1   ==> Media-type: **application/json**
+    - `http://BaseUrl`/**ps.xml**/script-path.ps1    ==> Media-type: **application/xml**
+    - `http://BaseUrl`/**ps.csv**/script-path.ps1    ==> Media-type: **text/csv**
+    - `http://BaseUrl`/**ps.html**/script-path.ps1   ==> Media-type: **text/html**
+    - `http://BaseUrl`/**ps.string**/script-path.ps1 ==> Media-type: **text/plain**
+    - `http://BaseUrl`/**ps.null**/script-path.ps1   ==> HTTP 204 - NoContent
+
+2. The ***Accept*** request-header can also be used to specify certain media types which are desired for the response. Use the URL:  
+`http://BaseUrl`/**ps**/script-path.ps1 with following request-header:
+
+    - Accept: application/json  
+or  
+Accept: text/json
+    - Accept: application/xml  
+or  
+Accept: text/xml
+    - Accept: text/csv  
+or  
+Accept: application/csv
+    - Accept: text/html  
+or  
+Accept: application/xhtml
+    - Accept: text/plain
+    - Accept: application/null
+
 ##### Batch/Executable
 
 #### Parameters and Arguments
