@@ -72,7 +72,7 @@ Calling executable file follows the same pattern as batch file.
 
 #### Response MediaType
 ##### PowerShell
-PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media types.
+PowerShell has built-in support for JSON, XML, CSV, HTML and plain text media types. The desired content-type (media type) of a response can be required by Request-URI or the *Accept* request-header field. Request-URI has a higher priority.
 
 ##### Batch/Executable
 
