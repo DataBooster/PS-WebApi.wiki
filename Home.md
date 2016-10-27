@@ -140,7 +140,20 @@ test-args.ps1 `
 -np2 "Value 3 of 3" `
 " This is another argument "
     ```
-- From query-string (URI)  
+- From query-string (URI)
+    Empty name and duplicate names are acceptable in query-string name/value pairs. For the following Uri example:
 
+    ```
+test-args.ps1?np1=0.618&np1=2.71828&=arg1…&=arg2…
+    ```
+    **==>**
+    ```
+test-args.ps1 `
+-np1 "0.618" `
+-np1 "2.71828" `
+"arg1…" `
+"arg2…"
+    ```
+    Get through Uri query-string, all the values are always string type.
 
 ##### Batch/Executable
