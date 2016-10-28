@@ -170,7 +170,8 @@ Each name/value pair will be split into two arguments. For examples:
 
 2. From Body  
 Three kinds of JSON data can be accepted as command line arguments. Each request can use one of a kind in the message body:
-    - JSON Object *(`Dictionary<string,object>`)*
+    - JSON Object *(`Dictionary<string,object>`)*  
+Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name, if the name becomes empty, it won’t be added into the command line as an argument. But the value part will always remain and be converted into a string by Object.**ToString()** method *(null value will become an empty string “”)*.
 
     - JSON Array
 
