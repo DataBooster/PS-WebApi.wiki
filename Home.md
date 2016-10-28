@@ -115,7 +115,7 @@ If both request body and query-string are supplied, the query-string parts (para
 ##### PowerShell
 1. From URI query-string
 
-    All the name/value pairs in query-string are passed to PowerShell. Empty name and duplicate names are acceptable in query-string. For the following Uri example:
+    All the name/value pairs in query-string are passed to PowerShell. Empty name and duplicate names are acceptable in query-string. Empty-named parameters will be converted to arguments. For the following Uri example:
 
     ```
 test-args.ps1?np1=0.618&np1=2.71828&=arg1…&=arg2…
@@ -159,3 +159,8 @@ test-args.ps1 `
     ```
 
 ##### Batch/Executable
+Essentially, there is no concept of named-parameter in batch/executable world. Command line can only supply string-typed arguments. There are some different treatments on arguments from PowerShell.
+
+1. From URI query-string
+
+2. From Body
