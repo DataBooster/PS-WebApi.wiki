@@ -185,6 +185,14 @@ Similar to URI query-string, JSON Object is an unordered set of name/value pairs
 test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
     ```
 
-    - JSON Array
+    - JSON Array  
+Using a JSON Array is most straightforward way, each item in the array will be passed to command line as arguments (no trim); null value will become an empty string "" (enclosed by double quotes).
+
+    For example,
+    ``` JSON
+    ```
+    ==>
+    ```
+    ```
 
     - Single JSON Value
