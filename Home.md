@@ -118,15 +118,15 @@ If both request body and query-string are supplied, the query-string parts (para
     All the name/value pairs in query-string are passed to PowerShell. Empty name and duplicate names are acceptable in query-string. Empty-named parameters will be converted to arguments. For the following Uri example:
 
     ```
-test-args.ps1?np1=0.618&np1=2.71828&=arg1…&=arg2…
+test-args.ps1?np1=0.618&np1=2.71828&=arg1...&=arg2...
     ```
     **==>**
     ```
 test-args.ps1 `
 -np1 "0.618" `
 -np1 "2.71828" `
-"arg1…" `
-"arg2…"
+"arg1..." `
+"arg2..."
     ```
     *Get through Uri query-string, all the values are always string type.*
 
@@ -171,7 +171,7 @@ Each name/value pair will be split into two arguments. For examples:
 2. From Body  
 Three kinds of JSON data can be accepted as command line arguments. Each request can use one of a kind in the message body:
     - JSON Object *(`Dictionary<string,object>`)*  
-Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name, if the name becomes empty, it won’t be added into the command line as an argument. But the value part will always remain and be converted into a string by Object.**ToString()** method *(null value will become an empty string “”)*.
+Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won’t be added into the command line as an argument. But the value part will always remain and be converted into a string by **ToString()** method *(null value will become an empty string "")*.
 
     - JSON Array
 
