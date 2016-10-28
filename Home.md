@@ -161,6 +161,11 @@ test-args.ps1 `
 ##### Batch/Executable
 Essentially, there is no concept of named-parameter in batch/executable world. Command line can only supply string-typed arguments. There are some different treatments on arguments from PowerShell.
 
-1. From URI query-string
+1. From URI query-string  
+    Each name/value pair will be split into two arguments. For examples:
+    - ` test-args.bat?/n1=value1`  is equivalent to ` test-args.bat?=/n1&=value1`  
+(*both result to the same command line:* `test-args.bat /n1 value1`)
+    - ` test-args.bat?-n2=value2`  is equivalent to ` test-args.bat?=-n2&=value2`  
+(*both result to the same command line:* `test-args.bat -n2 value2`)
 
 2. From Body
