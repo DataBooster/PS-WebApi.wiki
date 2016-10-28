@@ -169,7 +169,7 @@ Each name/value pair will be split into two arguments. For examples:
 (*both result to the same command line:* `test-args.bat -n2 value2`)
 
 2. From Body  
-Three kinds of JSON body can be accepted as command line arguments. Each request can use one of a kind in the message body.
+Three kinds of JSON data can be accepted as command line arguments. Each request can use one of a kind in the message body:
     - JSON Object *(`Dictionary<string,object>`)*
 
     - JSON Array
