@@ -135,7 +135,7 @@ For the moment, PowerShell parameters/arguments can only accept a JSON object *(
     - To add an argument (unnamed-parameter), please use an empty string or any-length white-space string as the key-name of a key/value pair.  
 To have multiple arguments, please use different number of white-space as the key-name of key/value pairs.
     - To add multiple named-parameters with the same parameter name, please add different number of white-space before or after the actual parameter name as the key-name of key/value pairs, since a dictionary object cannot carry duplicate keys. When the server side receives the dictionary object, it will **trim** all leading and trailing white-space from the key-name before it pass to PowerShell. But the value parts will always remain as it is (**no trim**).
-    - If the value is null and the key is null, empty or white-space; that key/value pair will be discarded together.
+    - If a value is null and its key is null, empty or white-space; that key/value pair will be discarded together.
 
     For the following JSON example:
     ``` JSON
@@ -172,12 +172,14 @@ Each name/value pair will be split into two arguments. For examples:
 2. From Body  
 Three kinds of JSON data can be accepted as command line arguments. Each request can use one of a kind in the message body:
     - JSON Object *(`Dictionary<string,object>`)*  
-Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won’t be added into the command line as an argument. But the value part will always remain and be converted into a string by **ToString()** method *(null value will become an empty string "")*. For Example,
+Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won’t be added into the command line as an argument. But the value part won't be trimmed. Any type other than string will be converted into a string by **ToString()** method *(null value will become an empty string "")*. A null value will be discarded only when its name is null, empty or white-space.  
+For Example,
     ``` JSON
 {
     "/n1": 3.14,
     "-n2": "Value 1 of 2",
     "-n2 ": "Value2of2",
+    " ": null,
     "": " This is the last argument "
 }
     ```
@@ -206,4 +208,21 @@ Using a JSON Array is most straightforward way, each item in the array will be p
 test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
     ```
 
-    - Single JSON Value
+    - Single JSON Value  
+When there is only one item (single value) in the array, the single JSON value can be put in the body directly rather than wrapped in an array *(surrounded by square brackets)*.
+
+    For example,
+    ``` JSON
+"Single value argument"
+    ```
+    *is equivalent to*
+    ``` JSON
+[
+    "Single value argument"
+]
+    ```
+    both ==>
+    ```
+test-args.bat "Single value argument"
+    ```
+
