@@ -209,20 +209,20 @@ test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argum
     ```
 
     - Single JSON Value  
-When there is only one item (single value) in the array, the single JSON value can be put in the body directly rather than wrapped in an array *(surrounded by square brackets)*.
+When there is only one item (single value) in the array, the single JSON value can be put in the body directly, rather than wrapped in an array *(surrounded by square brackets)*.
 
     For example,
     ``` JSON
-"Single value argument"
+"single value argument"
     ```
     *is equivalent to*
     ``` JSON
 [
-    "Single value argument"
+    "single value argument"
 ]
     ```
     both ==>
     ```
-test-args.bat "Single value argument"
+test-args.bat "single value argument"
     ```
 
