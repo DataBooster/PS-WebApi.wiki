@@ -172,7 +172,7 @@ Each name/value pair will be split into two arguments. For examples:
 2. From Body  
 Three kinds of JSON data can be accepted as command line arguments. Each request can use one of a kind in the message body:
     - JSON Object *(`Dictionary<string,object>`)*  
-Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won’t be added into the command line as an argument. But the value part won't be trimmed. Any type other than string will be converted into a string by **ToString()** method *(null value will become an empty string "")*. A null value will be discarded only when its name is null, empty or white-space.  
+Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won't be added into the command line as an argument. But the value part won't be trimmed. Any type other than string will be converted into a string by **ToString()** method *(null value will become an empty string "")*. A null value will be discarded only when its name is null, empty or white-space.  
 For Example,
     ``` JSON
 {
@@ -226,3 +226,12 @@ When there is only one item (single value) in the array, the single JSON value c
 test-args.bat "single value argument"
     ```
 
+- ***Escaping***  
+Due to the particularity of Windows command line argument parsing, PSWebApi uses the following rules by default to determine whether or not a string value must be surrounded by extra double quotation marks:
+    - The whole string will remain unchanged if the command-line parser (CMD.EXE) can interpret it as a single argument;  
+For examples,  
+    `3.14`  
+    `A_string_without_white_space`  
+    `"A string already surrounded by double quotation marks"`  
+    `/name_without_white_space:"value with spaces"`  
+    
