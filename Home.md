@@ -234,6 +234,10 @@ For examples,
     `A_string_without_white_space`  
     `"A string already surrounded by double quotation marks"`  
     `/name_without_white_space:"value with spaces"`  
-    - Otherwise, if a string would be interpreted as multiple broken arguments or a string contains any unclosed double-quotation mark, then the original string will be surrounded by an extra pair of double-quotation marks at the outermost layer, and all the originally nested quotes will be escaped using the `\"` as **literal** double-quotation marks.  
-For examples,
+    - Otherwise, if a string would be interpreted as multiple broken arguments or a string contains any unclosed double-quotation mark *(non-literal)*, then the original string will be surrounded by an extra pair of double-quotation marks at the outermost layer, and all the originally nested quotes will be escaped using the `\"` as **literal** double-quotation marks.  
+For examples,  
+`She's 5'5" tall.`  
+will be encoded/escaped as  
+`"She's 5'5\" tall."`
 
+    A test batch [test-args.bat](https://github.com/DataBooster/PS-WebApi/tree/master/sample/PSWebApi.OwinSample/scripts-root/bat-scripts) *(shipped with the sample project [PSWebApi.OwinSample](https://github.com/DataBooster/PS-WebApi/releases))* can be used to give it a try.
