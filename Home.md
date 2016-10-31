@@ -247,3 +247,30 @@ will be encoded/escaped as
 - If any errors or exceptions occur, whether **Terminating Error** or **Non-Terminating Error** *(such as: write-error)*; A HTTP status 500 *(InternalServerError)* will be sent to the client.
 - If the request script has been successfully processed, but the returned result-object is null or empty; A HTTP status 204 *(NoContent)* will be sent to the client.
 - If the request script has been successfully processed and there is something in the returned result-object; A HTTP status 200 *(**OK**)* will be sent to the client.
+
+#### HTTP status of Batch/Executable response
+- If any exceptions occur or the standard error *(**stderr**)* stream contains any message; A HTTP status 500 *(InternalServerError)* will be sent to the client.
+- If the request has been successfully processed and the **stderr** is empty, but the standard output (**stdout**) stream is empty; A HTTP status 204 *(NoContent)* will be sent to the client.
+- If the request has been successfully processed and the **stderr** is empty, but the **stdout** stream has some content; A HTTP status 200 *(**OK**)* will be sent to the client.
+
+## NuGet
+#### Server library package
+- [PowerShell-WebApi](https://www.nuget.org/packages/DataBooster.PSWebApi)
+
+#### Client  
+Most of [DbWebApi Client Packages](https://github.com/DataBooster/DbWebApi#clients-1) can be reused in PSWebApi client.  
+For example, a .Net Client:
+``` CSharp
+using DataBooster.DbWebApi.Client;
+```
+``` CSharp
+DbWebApiClient client = new DbWebApiClient("http://localhost:1608/ps.json/");
+//  client.HttpMethod = HttpMethod.Get;    // Default is POST
+
+// Synchronous call. If need asynchronous call, please use ExecAsJsonAsync(..) instead.
+JObject data = client.ExecAsJson("ps-scripts/test-args.ps1",
+    new {
+        inDate = new DateTime(2015, 3, 16)
+        //, ... other input parameters, if any.
+    });
+```
