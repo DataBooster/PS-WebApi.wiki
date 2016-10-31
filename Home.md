@@ -228,10 +228,12 @@ test-args.bat "single value argument"
 
 - ***Escaping***  
 Due to the particularity of Windows command line argument parsing, PSWebApi uses the following rules by default to determine whether or not a string value must be surrounded by extra double quotation marks:
-    - The whole string will remain unchanged if the command-line parser (CMD.EXE) can interpret it as a single argument;  
+    - A string will remain unchanged if the command-line parser (CMD.EXE) can interpret it as a single argument;  
 For examples,  
     `3.14`  
     `A_string_without_white_space`  
     `"A string already surrounded by double quotation marks"`  
     `/name_without_white_space:"value with spaces"`  
-    
+    - Otherwise, if a string would be interpreted as multiple broken arguments or a string contains any unclosed double-quotation mark, then the original string will be surrounded by an extra pair of double-quotation marks at the outermost layer, and all the originally nested quotes will be escaped using the `\"` as **literal** double-quotation marks.  
+For examples,
+
