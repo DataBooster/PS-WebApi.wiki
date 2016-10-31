@@ -241,3 +241,9 @@ will be encoded/escaped as
 `"She's 5'5\" tall."`
 
     A test batch [test-args.bat](https://github.com/DataBooster/PS-WebApi/tree/master/sample/PSWebApi.OwinSample/scripts-root/bat-scripts) *(shipped with the sample project [PSWebApi.OwinSample](https://github.com/DataBooster/PS-WebApi/releases))* can be used to give it a try.
+
+## Conventions
+#### HTTP status of PowerShell response
+- If any errors or exceptions occur, whether **Terminating Error** or **Non-Terminating Error** *(such as: write-error)*; A HTTP status 500 *(InternalServerError)* will be sent to the client.
+- If the request script has been successfully processed, but the returned result-object is null or empty; A HTTP status 204 *(NoContent)* will be sent to the client.
+- If the request script has been successfully processed and there is something in the returned result-object; A HTTP status 200 *(**OK**)* will be sent to the client.
