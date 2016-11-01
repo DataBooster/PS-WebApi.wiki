@@ -250,8 +250,8 @@ will be encoded/escaped as
 
 #### HTTP status of Batch/Executable response
 - If any exceptions occur or the standard error *(**stderr**)* stream contains any message; A HTTP status 500 *(InternalServerError)* will be sent to the client.
-- If the request process has exited successfully *(by an ExitCode value of zero)* and the **stderr** is empty, but the standard output (**stdout**) stream is empty; A HTTP status 204 *(NoContent)* will be sent to the client.
-- If the request process has exited successfully *(by an ExitCode value of zero)* and the **stderr** is empty, but the **stdout** stream has some content; A HTTP status 200 *(**OK**)* will be sent to the client.
+- If the request process has exited successfully *(by an ExitCode value of 0)* and the **stderr** is empty, but the standard output (**stdout**) stream is empty; A HTTP status 204 *(NoContent)* will be sent to the client.
+- If the request process has exited successfully *(by an ExitCode value of 0)* and the **stderr** is empty, but the **stdout** stream has some content; A HTTP status 200 *(**OK**)* will be sent to the client.
 - A custom field "Exit-Code" is added into the response header to carry the exit code value of the associated process.
 
 ## NuGet
