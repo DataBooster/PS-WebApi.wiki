@@ -275,5 +275,6 @@ JObject data = client.ExecAsJson("ps-scripts/test-args.ps1",
     });
 ```
 In the same way,  
-`ExecAsXml(...)` or *`ExecAsXmlAsync(...)`* can be used for XML Response;  
-`ExecAsString(...)` or *`ExecAsStringAsync(...)`* can be used for any other plain text Response.
+`ExecAsXml(...)` or *`ExecAsXmlAsync(...)`* can be used for XML response;  
+`ExecAsString(...)` or *`ExecAsStringAsync(...)`* can be used for any other kinds of plain text response;
+`ExecAsStream(...)` or *`ExecAsStreamAsync(...)`* can be used for saving response body as a file.
