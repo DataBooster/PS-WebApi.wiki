@@ -23,7 +23,7 @@ Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWeb
 
 **Batch**:
 - `http://`localhost:1608/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
-*(captures the StdOut and returns the content as plain text)*
+*(captures the StdOut and returns it as plain text)*
 
 **Executable**:
 - `http://`localhost:1608/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
