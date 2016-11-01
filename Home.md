@@ -278,3 +278,8 @@ In the same way,
 `ExecAsXml(...)` or *`ExecAsXmlAsync(...)`* can be used for XML response;  
 `ExecAsString(...)` or *`ExecAsStringAsync(...)`* can be used for any other kinds of plain text response;  
 `ExecAsStream(...)` or *`ExecAsStreamAsync(...)`* can be used for saving response body as a file.
+
+
+***
+
+Welcome all feedback through the [Issues](https://github.com/DataBooster/PS-WebApi/issues) or [Discussions](https://pswebapi.codeplex.com/discussions).
