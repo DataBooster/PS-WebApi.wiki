@@ -226,21 +226,23 @@ When there is only one item (single value) in the array, the single JSON value c
 test-args.bat "single value argument"
     ```
 
-- ***Escaping***  
-Due to the particularity of Windows command line argument parsing, PSWebApi uses the following rules by default to determine whether or not a string value must be surrounded by extra double quotation marks:
-    - A string will remain unchanged if the command-line parser (CMD.EXE) can interpret it as a single argument;  
+- ***Escaping and Quoting***  
+Since there is no unified standard to escape and quote a Windows command line argument, the PSWebApi leaves it to you to implement in your own customized service (please see a reference implementation [CmdArgumentResolver.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/CmdArgumentResolver.cs) in the sample project, and just offers two common methods for escaping and quoting in the PSWebApi library:
+    - CmdArgumentsBuilder.**QuoteExeArgument**  
+For most Microsoft C/C++/C# console applications (follow the rules described in https://msdn.microsoft.com/en-us/library/17w5ykft.aspx or https://msdn.microsoft.com/en-us/library/a1y7w461.aspx) and programs which startup code based on [CommandLineToArgvW]( https://msdn.microsoft.com/en-us/library/windows/desktop/bb776391.aspx).
+        1. A string will remain unchanged if it can be interpreted as a single argument;  
 For examples,  
     `3.14`  
     `A_string_without_white_space`  
     `"A string already surrounded by double quotation marks"`  
     `/name_without_white_space:"value with spaces"`  
-    - Otherwise, if a string would be interpreted as multiple broken arguments or a string contains any unclosed double-quotation mark *(non-literal)*, then the original string will be surrounded by an extra pair of double-quotation marks at the outermost layer, and all the originally nested quotes will be escaped using the `\"` as **literal** double-quotation marks.  
+        2. Otherwise, if a string would be interpreted as multiple broken arguments or a string contains any unclosed double-quotation mark *(non-literal)*, then the original string will be surrounded by an extra pair of double-quotation marks at the outermost layer, and all the originally nested quotes will be escaped using the `\"` as **literal** double-quotation marks.  
 For examples,  
-`She's 5'5" tall.`  
-will be encoded/escaped as  
-`"She's 5'5\" tall."`
+    `She's 5'5" tall.`  
+    will be encoded/escaped as  
+    `"She's 5'5\" tall."`
 
-    A test batch [test-args.bat](https://github.com/DataBooster/PS-WebApi/tree/master/sample/PSWebApi.OwinSample/scripts-root/bat-scripts) *(shipped with the sample project [PSWebApi.OwinSample](https://github.com/DataBooster/PS-WebApi/releases))* can be used to give it a try.
+        A test batch [test-args.exe](https://github.com/DataBooster/PS-WebApi/tree/master/sample/Test-Args) *(build release mode to `..\PSWebApi.OwinSample\scripts-root\exe-apps\`)* can be used to give it a try.
 
 ## Conventions
 #### HTTP status of PowerShell response
