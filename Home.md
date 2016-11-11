@@ -8,25 +8,25 @@ PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by
 Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWebApi), any managed http client can invoke PowerShell scripts, batch files and executables through the PS-WebApi as the following,
 
 **PowerShell**:
-- `http://`base-uri/**ps.json**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.json**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as JSON)*
-- `http://`base-uri/**ps.xml**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.xml**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as XML)*
-- `http://`base-uri/**ps.csv**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.csv**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as CSV)*
-- `http://`base-uri/**ps.html**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.html**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as HTML)*
-- `http://`base-uri/**ps.string**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.string**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as plain text)*
-- `http://`base-uri/**ps.null**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://base-uri`/**ps.null**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(discards the result and returns empty)*
 
 **Batch**:
-- `http://`base-uri/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
+- `http://base-uri`/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
 *(captures the StdOut and returns it as plain text)*
 
 **Executable**:
-- `http://`base-uri/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
+- `http://base-uri`/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
 *(captures the StdOut and returns it as plain text)*
 
 Often times, in some intranet applications, some functional requirements can be quickly implemented by succinct PowerShell scripts or command line scripts. However, for some integratability reason, this practice was out of sight from most existing projects.
