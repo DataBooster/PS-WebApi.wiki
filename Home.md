@@ -8,25 +8,25 @@ PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by
 Similar to the sister repository [DbWebApi](https://github.com/DataBooster/DbWebApi), any managed http client can invoke PowerShell scripts, batch files and executables through the PS-WebApi as the following,
 
 **PowerShell**:
-- `http://`localhost:1608/**ps.json**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.json**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as JSON)*
-- `http://`localhost:1608/**ps.xml**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.xml**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as XML)*
-- `http://`localhost:1608/**ps.csv**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.csv**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as CSV)*
-- `http://`localhost:1608/**ps.html**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.html**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as HTML)*
-- `http://`localhost:1608/**ps.string**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.string**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(returns the result object as plain text)*
-- `http://`localhost:1608/**ps.null**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
+- `http://`base-uri/**ps.null**/*ps-scripts/test-args.ps1?p1=1&=arg...*  
 *(discards the result and returns empty)*
 
 **Batch**:
-- `http://`localhost:1608/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
+- `http://`base-uri/**cmd**/*bat-scripts/test-args.bat?a1=1&=arg...*  
 *(captures the StdOut and returns it as plain text)*
 
 **Executable**:
-- `http://`localhost:1608/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
+- `http://`base-uri/**cmd**/*exe-programs/test-args.exe?a1=1&=arg...*  
 *(captures the StdOut and returns it as plain text)*
 
 Often times, in some intranet applications, some functional requirements can be quickly implemented by succinct PowerShell scripts or command line scripts. However, for some integratability reason, this practice was out of sight from most existing projects.
@@ -66,8 +66,8 @@ The only one configuration item that must be customized is the **ScriptRoot** in
 ## HTTP Client
 #### Request-URI
 
-If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo1.ps1", the HTTP client should call it by URL like `http://localhost:1608/ps.json`/__Dept1/ps/test/demo1.ps1__?p1=1&=arg....  
-If there is a batch file "D:\scripts-root\Dept1\bat\test\demo2.bat", the HTTP client should call it by URL like `http://localhost:1608/cmd`/__Dept1/bat/test/demo2.bat__?=1&=arg....  
+If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo1.ps1", the HTTP client should call it by URL like `http://base-uri/ps.json`/__Dept1/ps/test/demo1.ps1__?p1=1&=arg....  
+If there is a batch file "D:\scripts-root\Dept1\bat\test\demo2.bat", the HTTP client should call it by URL like `http://base-uri/cmd`/__Dept1/bat/test/demo2.bat__?=1&=arg....  
 Calling executable file follows the same pattern as batch file.
 
 #### Response MediaType
