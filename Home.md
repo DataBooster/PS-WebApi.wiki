@@ -244,6 +244,10 @@ For examples,
 
         A test batch [test-args.exe](https://github.com/DataBooster/PS-WebApi/tree/master/sample/Test-Args) *(build release mode to `..\PSWebApi.OwinSample\scripts-root\exe-apps\`)* can be used to give it a try.
 
+    - CmdArgumentsBuilder.**QuoteBatArgument**  
+For batch files *(interpreted by CMD.EXE)*, 
+
+
 ## Conventions
 #### HTTP status of PowerShell response
 - If any errors or exceptions occur, whether **Terminating Error** or **Non-Terminating Error** *(such as: write-error)*; A HTTP status 500 *(InternalServerError)* will be sent to the client.
