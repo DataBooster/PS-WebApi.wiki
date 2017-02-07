@@ -1,5 +1,5 @@
 # PS-WebApi
--- -- -- -- -- -- -- -- -- -- -- -- Let PowerShell Script serve as WebAPI.
+-- -- -- -- -- -- -- -- -- -- -- -- Let PowerShell Script or command-line process serve as WebAPI.
 
 PSWebApi is a simple library for building ASP.NET Web APIs (RESTful Services) by PowerShell Scripts or batch/executable files out of the box.
 
