@@ -58,17 +58,17 @@ The only one configuration item that must be customized is the **ScriptRoot** in
 ``` XML
 <configuration>
   <appSettings>
-    <add key="ScriptRoot" value="D:\scripts-root\" />
+    <add key="ScriptRoot" value="D:\user-script-root\" />
   </appSettings>
 </configuration>
 ```
-Then, any command-line program _(main entry is .exe, .bat or .ps1)_ been copied into (under) the ScriptRoot directory (`D:\scripts-root\`) becomes Web API _(RESTful service)_ out of the box. The request URL should be `http://base-uri/.../relative_path_from_ScriptRoot` _(Note that all back-slashes `\` in physical path need to be replaced by forward-slashes `/` in the URL, and the `...` part depends on your URL routing policy defined in [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs))_.
+Then, any command-line program _(main entry is .exe, .bat or .ps1)_ been copied into (under) the **ScriptRoot** directory (`D:\user-script-root\`) becomes Web API _(RESTful service)_ out of the box. The request URL should be `http://base-uri/.../relative_path_from_ScriptRoot` _(Note that all back-slashes `\` in physical path need to be replaced by forward-slashes `/` in the URL, and the `...` part depends on your URL routing policy defined in [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs))_.
 
 ## HTTP Client
 #### Request-URI
 
-If there is a PowerShell script "D:\scripts-root\Dept1\ps\test\demo1.ps1", the HTTP client should call it by URL like `http://base-uri/ps.json`/__Dept1/ps/test/demo1.ps1__?p1=1&=arg....  
-If there is a batch file "D:\scripts-root\Dept1\bat\test\demo2.bat", the HTTP client should call it by URL like `http://base-uri/cmd`/__Dept1/bat/test/demo2.bat__?=1&=arg....  
+If there is a PowerShell script "D:\user-script-root\Dept1\ps\test\demo1.ps1", the HTTP client should call it by URL like `http://base-uri/ps.json`/__Dept1/ps/test/demo1.ps1__?p1=1&=arg....  
+If there is a batch file "D:\user-script-root\Dept1\bat\test\demo2.bat", the HTTP client should call it by URL like `http://base-uri/cmd`/__Dept1/bat/test/demo2.bat__?=1&=arg....  
 Calling executable file follows the same pattern as batch file.
 
 #### Response MediaType
@@ -243,7 +243,7 @@ For examples,
     will be encoded/escaped as  
     `"She's 5'5\" tall."`
 
-        A test batch [test-args.exe](https://github.com/DataBooster/PS-WebApi/tree/master/sample/Test-Args) *(build release mode to `..\PSWebApi.OwinSample\scripts-root\exe-apps\`)* can be used to give it a try.
+        A test batch [test-args.exe](https://github.com/DataBooster/PS-WebApi/tree/master/sample/Test-Args) *(build release mode to `..\PSWebApi.OwinSample\user-script-root\exe-apps\`)* can be used to give it a try.
 
     - CmdArgumentsBuilder.**QuoteBatArgument**  
 For batch files:
