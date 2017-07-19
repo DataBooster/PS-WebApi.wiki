@@ -62,7 +62,8 @@ The only one configuration item that must be customized is the **ScriptRoot** in
   </appSettings>
 </configuration>
 ```
-Then, any command-line program _(main entry is .exe, .bat or .ps1)_ been copied into (under) the **ScriptRoot** directory (`D:\user-script-root\`) becomes Web API _(RESTful service)_ out of the box. The request URL should be `http://base-uri/.../relative_path_from_ScriptRoot` _(Note that all back-slashes `\` in physical path need to be replaced by forward-slashes `/` in the URL, and the `...` part depends on your URL routing policy defined in [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs))_.
+Then, any command-line program _(main entry is .exe, .bat or .ps1)_ been copied into (under) the **ScriptRoot** directory (`D:\user-script-root\`) becomes Web API _(RESTful service)_ out of the box. The request URL should be `http://base-uri/.../relative_path_from_ScriptRoot` _(Note that all back-slashes `\` in physical path need to be replaced by forward-slashes `/` in the URL, and the `...` part depends on your URL routing policy defined in [Startup.cs](https://github.com/DataBooster/PS-WebApi/blob/master/sample/PSWebApi.OwinSample/Startup.cs))_.  
+If you have an enterprise authorization (access control) service integrated with the PS-WebApi service in your organization. Above `CheckPrivilege(string script, string user)` method will pass in the `relative_path_from_ScriptRoot` as the `script` parameter, and the `user` parameter will be the authenticated user of current HTTP client.
 
 ## HTTP Client
 #### Request-URI
