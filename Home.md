@@ -119,15 +119,15 @@ If both request body and query-string are supplied, the query-string parts (para
     All the name/value pairs in query-string are passed to PowerShell. Empty name and duplicate names are acceptable in query-string. Empty-named parameters will be converted to arguments. For the following Uri example:
 
     ```
-test-args.ps1?np1=0.618&np1=2.71828&=arg1...&=arg2...
+    test-args.ps1?np1=0.618&np1=2.71828&=arg1...&=arg2...
     ```
     **==>**
     ```
-test-args.ps1 `
--np1 "0.618" `
--np1 "2.71828" `
-"arg1..." `
-"arg2..."
+    test-args.ps1 `
+    -np1 "0.618" `
+    -np1 "2.71828" `
+    "arg1..." `
+    "arg2..."
     ```
     *Get through Uri query-string, all the values are always string type.*
 
@@ -140,24 +140,24 @@ To have multiple arguments, please use different number of white-space as the ke
 
     For the following JSON example:
     ``` JSON
-{
-    "named_param1": 3.14,
-    "": "This is an argument (unnamed-parameter)",
-    "np2": "Value 1 of 3",
-    "np2 ": "Value 2 of 3",
-    " np2 ": "Value 3 of 3",
-    " ": " This is another argument "
-}
+    {
+        "named_param1": 3.14,
+        "": "This is an argument (unnamed-parameter)",
+        "np2": "Value 1 of 3",
+        "np2 ": "Value 2 of 3",
+        " np2 ": "Value 3 of 3",
+        " ": " This is another argument "
+    }
     ```
     **==>**
     ```
-test-args.ps1 `
--named_param1 3.14 `
-"This is an argument (unnamed-parameter)" `
--np2 "Value 1 of 3" `
--np2 "Value 2 of 3" `
--np2 "Value 3 of 3" `
-" This is another argument "
+    test-args.ps1 `
+    -named_param1 3.14 `
+    "This is an argument (unnamed-parameter)" `
+    -np2 "Value 1 of 3" `
+    -np2 "Value 2 of 3" `
+    -np2 "Value 3 of 3" `
+    " This is another argument "
     ```
 
 ##### Batch/Executable
@@ -176,17 +176,17 @@ Three kinds of JSON data can be accepted as command line arguments. Each request
 Similar to URI query-string, JSON Object is an unordered set of name/value pairs. Each name/value pair basically will be split into two arguments. All leading and trailing white-space will be trimmed from the name. If the name becomes empty, it won't be added into the command line as an argument. But the value part won't be trimmed. Any type other than string will be converted into a string by **ToString()** method *(null value will become an empty string "")*. A null value will be discarded only when its name is null, empty or white-space.  
 For Example,
     ``` JSON
-{
-    "/n1": 3.14,
-    "-n2": "Value 1 of 2",
-    "-n2 ": "Value2of2",
-    " ": null,
-    "": " This is the last argument "
-}
+    {
+        "/n1": 3.14,
+        "-n2": "Value 1 of 2",
+        "-n2 ": "Value2of2",
+        " ": null,
+        "": " This is the last argument "
+    }
     ```
     **==>**
     ```
-test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
+    test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
     ```
 
     - JSON Array  
@@ -194,19 +194,19 @@ Using a JSON Array is most straightforward way, each item in the array will be p
 
     For example,
     ``` JSON
-[
-    "/n1",
-    3.14,
-    "-n2",
-    "Value 1 of 3",
-    "-n2",
-    "Value2of3",
-    " This is the last argument "
-]
+    [
+        "/n1",
+        3.14,
+        "-n2",
+        "Value 1 of 3",
+        "-n2",
+        "Value2of3",
+        " This is the last argument "
+    ]
     ```
     ==>
     ```
-test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
+    test-args.bat /n1 3.14 -n2 "Value 1 of 3" -n2 Value2of3 " This is the last argument "
     ```
 
     - Single JSON Value  
@@ -214,17 +214,17 @@ When there is only one item (single value) in the array, the single JSON value c
 
     For example,
     ``` JSON
-"single value argument"
+    "single value argument"
     ```
     *is equivalent to*
     ``` JSON
-[
-    "single value argument"
-]
+    [
+        "single value argument"
+    ]
     ```
     both ==>
     ```
-test-args.bat "single value argument"
+    test-args.bat "single value argument"
     ```
 
 - ***Escaping and Quoting***  
