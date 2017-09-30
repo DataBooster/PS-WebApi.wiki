@@ -259,6 +259,17 @@ For examples,
     will be encoded/escaped as  
     `"She's 5'5"" tall."`
 
+3. Standard-Input Redirection  
+Many console applications read larger data from Standard-Input, such as SORT.EXE command. To call such executable/batch application, the Content-Type header of your HTTP request must be specified as any one of following media types:
+    - application/stdin
+    - text/stdin
+    - application/standardinput
+    - text/standardinput
+    - application/redirectstandardinput
+    - text/redirectstandardinput
+
+    So that, PSWebApi knows that the standard input of the console application (or batch) needs to be redirected from the entire text of the request body.
+
 ## Conventions
 #### HTTP status of PowerShell response
 - If any errors or exceptions occur, whether **Terminating Error** or **Non-Terminating Error** *(such as: write-error)*; A HTTP status 500 *(InternalServerError)* will be sent to the client.
